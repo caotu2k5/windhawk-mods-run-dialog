@@ -1,3 +1,63 @@
+[lang:en]
+## v7.0.1.0 - 2026-12-01
+### What's New
+- Added a third Fluent layout inspired by Microsoft's updated Run dialog (action buttons on the right of the input bar, history and suggestions expanding upward), plus Narrow and Wide width presets for all three layouts.
+- Enabled Windows (Fluent) context menu style and icon set by default; added separate Outer and Inner Corner Radius controls, border mode options (Default, Windows-defined, Off), and moved Background Opacity to a 12–100% scale (default 60%).
+- Added toggles to hide individual Browse, Run, Close, and Settings buttons (hidden actions move into the right-click menu with icons and shortcuts: Ctrl + O, Enter, Esc, Ctrl + ,), plus an inline elevation indicator and optional Ctrl + Enter elevation toggle.
+- Raised configurable history limit from 20 to 50 items, added editing for existing custom command aliases in Modern Run Settings, and formatted history timestamps using Windows regional short date/time formats.
+- Added an optional Experimental tab with macOS 27 UI Style (traffic-light controls, macOS 27 Default and macOS 27 Liquid Glass themes with a 0–100 Clear-to-Tinted slider, and San Francisco / SF Pro font detection).
+- Completed UI and settings localizations for all 21 supported languages and refactored the settings host process to launch on demand and exit when closed.
+### Bug Fixes
+- Open Run dialogs now apply changes from Modern Run Settings live without reopening.
+- Fixed Start Menu shortcuts in history losing full paths, and pressing Delete on a pinned entry now removes both the item and its pin.
+- Fixed silent truncation of long commands, quoted paths and environment variable handling, duplicate launches, and UAC cancel fallthrough.
+- Fixed text/icon alignment across layouts, gray backgrounds behind transparent icons, solid theme contrast in Auto mode, and keyboard navigation (Up/Down/Tab/Enter).
+
+## v6.0.2.0 - 2026-11-26
+- Fixed dialog position drifting or jumping away from anchored positions (such as Bottom Left) when suggestions expand or collapse, especially in Compact Mini-Pill Mode (#7877).
+- Reconnected Background Opacity (30–255) so translucency works reliably on Windows 11 Blur, Liquid Glass, and solid themes even without a custom background image or GIF (#7902).
+
+## v6.0.1.0 - 2026-11-23
+- Replaced the in-process settings popup with a dedicated Windows 11-style WinUI 3 Settings app hosted in windhawk.exe -tool-mod featuring Direct2D SettingsExpander cards, ComboBox menus, and a 2D Hue-Saturation ColorPicker with 16 Fluent swatches.
+- Set Windows 11 Blur as the default theme and expanded built-in presets to 13 themes (Windows 11 Mica, Fluent Solid, Classic Win11, Midnight OLED, Nord Frost, Catppuccin Mocha, Dracula Velvet, Rosé Pine, Emerald Slate, Warm Paper, Liquid Glass, Custom) with custom background/border colors, corner radius (0–28 px), dialog position, and custom image/GIF backgrounds (#7693).
+- Enabled Classic-Friendly Mode by default to preserve the Win + R -> Enter workflow, with an optional switch to Compact Mini-Pill Mode (360 px).
+- Added Task Manager "Run new task" support (Taskmgr.exe), Pinned Commands, custom command aliases, one-shot Admin launch via Ctrl + Shift + Enter, terminal launch via Shift + Enter, and Remember Window Position (#7612).
+- Fixed black bar artifacts on open/close and taskbar z-order overlap (#7600).
+- Added percentage (%) support to the instant calculator, removed built-in Google Translate to keep the launcher focused, dropped -ExecutionPolicy Bypass on elevated .ps1 runs, and hardened cleanup/uninit paths.
+
+## v5.0.104 - 2026-11-18
+- Transferred mod ownership and maintenance from @caotu2k5 to @caotu2005.
+- Major UI overhaul introducing a floating pill command bar with detached rounded cards for History, App Suggestions, Math results, and Translate, plus Compact Mini-Pill Mode (340 px).
+- Added an instant math calculator directly in the input bar (1+1, sqrt(144), sin(pi/2), 2^10) and built-in multi-language translation.
+- Upgraded input control to RICHEDIT50W (msftedit.dll) for smooth native Vietnamese TSF IME typing on Windows 11, refined the quick settings menu, unified web search as google:&lt;query&gt;, and optimized Liquid Glass backdrop caching.
+
+## v4.0.101 - 2026-11-05
+- Added manual Run dialog sizing and font customization: width (360–1200 px), input/overall height (36–96 px / 150–600 px), and font size (9–24 pt) with live preview.
+- Upgraded Liquid Glass optical rendering (3D Snell edge refraction, chromatic dispersion, and adjustable tint from -100 to 100).
+- Added instant web search prefixes (ggsearch: and msesearch:), real-time app suggestions, and full 21-language localization.
+
+## v4.0.2 - 2026-11-03
+- Fixed Run dialog interception on Windows 11 Build 26300.9818+ (#6712) by matching Run dialog resource ID 1003 in DialogBoxParamW with a thread-safe ShowWindow fallback (no shell32.pdb required).
+- Added an in-app quick settings gear button with a Direct2D/DirectWrite Fluent Acrylic popup menu and Minimal Mode to hide Browse and Exit buttons.
+- Added custom static images (.png, .jpg, .webp, .bmp), animated .gif, and .mp4/.webm video backgrounds (up to 50 MB) with adjustable opacity.
+- Expanded command history to 50 items with a 5-row scrollable viewport, added 85–120% interface scaling, and fixed Clang 20 GUID_NULL linker compatibility.
+
+## v3.0.6 - 2026-10-26
+- Fixed classic Run dialog fallback on Windows 11 Build 26300.9807+ when shell32.pdb is unavailable (HTTP 404) by adding symbol-free fallback hooks (#6544).
+- Added experimental PowerToys Run-style app and command suggestions while typing with lazy icon loading and keyboard/mouse navigation.
+- Restored high-contrast colors and Direct2D vector icons for Browse, Run, and Exit buttons across all themes including Liquid Glass.
+- Added 10 new display languages, bringing total support to 21 languages.
+
+## v3.0.4 - 2026-10-24
+- Added full compatibility for both Windows 10 and Windows 11 (x86-64) with taskbar-aware anchoring.
+- Introduced the Liquid Glass surface theme with dual-edge refraction, cursor-following specular highlights, and adaptive 16x16 backdrop luminance contrast.
+- Added Auto Light / Dark Mode and Italian localization; upgraded text rendering to Direct2D & DirectWrite.
+- Clicking a history entry now runs it immediately; isolated history per Windows user SID and added non-destructive Delete without modifying native Windows RunMRU (#6467).
+
+## v2.0.15 - 2026-10-21
+- Initial release on Windhawk.
+
+[lang:vi]
 ## v7.0.1.0 - 01/12/2026
 ### Tính năng mới
 - Bố cục Fluent mới lấy cảm hứng từ hộp thoại Run cập nhật của Microsoft (các nút hành động nằm bên phải ô nhập, lịch sử và gợi ý mở lên phía trên), kèm chế độ độ rộng Narrow và Wide cho cả 3 bố cục.
@@ -55,3 +115,121 @@
 
 ## v2.0.15 - 21/10/2026
 - Bản phát hành đầu tiên trên Windhawk.
+
+[lang:zh_cn]
+## v7.0.1.0 - 2026-12-01
+### 新增功能
+- 新增第三种 Fluent 布局，灵感源自微软新版“运行”对话框（操作按钮位于输入框右侧，历史与建议向上展开），并为全部三种布局提供窄/宽预设。
+- 默认启用 Windows (Fluent) 右键菜单样式与图标集；新增独立的外圆角与内圆角半径设置、边框模式（默认/系统定义/关闭），并将背景不透明度调整为 12–100%（默认 60%）。
+- 支持单独隐藏浏览、运行、关闭和设置按钮（隐藏的操作会自动移至右键菜单并附带快捷键 Ctrl + O、Enter、Esc、Ctrl + ,），新增内联管理员提权指示器与 Ctrl + Enter 切换快捷键。
+- 历史记录上限从 20 条提升至 50 条，支持在设置界面直接编辑已有命令别名，并按 Windows 区域短日期/时间格式显示时间戳。
+- 新增实验性选项卡，支持 macOS 27 界面风格（红黄绿窗口按钮、macOS 27 Default 与 Liquid Glass 主题、0–100 通透着色滑块及 SF Pro 字体识别）。
+- 完善全部 21 种语言的界面与设置本地化，并重构设置宿主进程以按需启动、关闭即退出。
+### 问题修复
+- 已打开的“运行”对话框现在会实时应用设置更改。
+- 修复历史记录中开始菜单快捷方式丢失完整路径的问题；对置顶项按 Delete 会同时移除条目与置顶状态。
+- 修复长命令被静默截断、含引号路径与环境变量解析、重复启动及取消 UAC 后的异常回落问题。
+- 修复跨布局文本/图标对齐、透明图标灰底、自动模式下纯色主题对比度以及键盘导航问题。
+
+## v6.0.2.0 - 2026-11-26
+- 修复输入时建议列表展开/收起导致对话框偏离锚定位置（如左下角）的问题，尤其是在紧凑胶囊模式下 (#7877)。
+- 修复未设置自定义背景图片或 GIF 时，Windows 11 Blur、Liquid Glass 及纯色主题的背景不透明度设置不生效的问题 (#7902)。
+
+## v6.0.1.0 - 2026-11-23
+- 将内置设置弹窗替换为运行于 windhawk.exe -tool-mod 的独立 Windows 11 风格 WinUI 3 设置应用，配备 Direct2D SettingsExpander 卡片、下拉菜单和 2D 色相-饱和度取色器。
+- 将 Windows 11 Blur 设为默认主题并扩展至 13 款内置主题，支持自定义背景/边框颜色、圆角半径（0–28 px）、窗口位置及静态图片/GIF 动图背景 (#7693)。
+- 默认启用经典友好模式以保留 Win + R -> Enter 习惯，并可一键切换至 360 px 紧凑胶囊模式。
+- 扩展支持任务管理器“运行新任务”(Taskmgr.exe)，新增置顶命令、自定义别名、Ctrl + Shift + Enter 管理员运行、Shift + Enter 终端运行及记住窗口位置 (#7612)。
+- 修复打开/关闭时的黑条伪影及被任务栏遮挡的层级问题 (#7600)。
+- 即时计算器新增百分比 (%) 支持，移除内置翻译功能以保持启动器精简，移除提权运行 .ps1 时的 -ExecutionPolicy Bypass 并加固卸载清理流程。
+
+## v5.0.104 - 2026-11-18
+- 模组维护权由 @caotu2k5 移交至 @caotu2005。
+- 界面全面重构为悬浮胶囊启动器，历史、应用建议、计算结果和翻译以独立圆角卡片呈现，默认采用 340 px 紧凑胶囊模式。
+- 新增输入框即时数学计算器与内置多语言翻译模式。
+- 输入控件升级为 RICHEDIT50W (msftedit.dll) 以改善输入法体验，重做快捷设置菜单，统一网页搜索为 google:<关键词> 并优化 Liquid Glass 背景缓存。
+
+## v4.0.101 - 2026-11-05
+- 新增手动调整对话框宽度（360–1200 px）、输入栏/总高度（36–96 px / 150–600 px）和字体大小（9–24 pt）并支持实时预览。
+- 升级 Liquid Glass 光学渲染（3D 斯涅尔边缘折射、色散及 -100 至 100 着色调节）。
+- 新增 ggsearch: 与 msesearch: 快捷搜索前缀、实时应用建议及完整 21 种语言本地化。
+
+## v4.0.2 - 2026-11-03
+- 修复 Windows 11 Build 26300.9818+ 无法拦截“运行”对话框的问题 (#6712)，无需下载 shell32.pdb。
+- 新增应用内快捷设置齿轮按钮与 Fluent Acrylic 菜单，以及可隐藏浏览/退出按钮的极简模式。
+- 支持自定义静态图片、GIF 动图及 MP4/WebM 视频背景（最高 50 MB）与不透明度调节。
+- 历史记录扩展至 50 条并支持 5 行滚动视图，新增 85–120% 界面缩放并修复 Clang 20 GUID_NULL 链接兼容性。
+
+## v3.0.6 - 2026-10-26
+- 修复 Windows 11 Build 26300.9807+ 缺少 shell32.pdb (HTTP 404) 时回退到经典对话框的问题 (#6544)。
+- 新增类似 PowerToys Run 的实验性应用与命令实时建议，支持懒加载图标和键盘导航。
+- 恢复所有主题下浏览、运行、退出按钮的高对比度配色与 Direct2D 矢量图标。
+- 新增 10 种显示语言（总计支持 21 种语言）。
+
+## v3.0.4 - 2026-10-24
+- 全面兼容 Windows 10 与 Windows 11 (x86-64)，窗口稳定锚定于任务栏上方。
+- 推出 Liquid Glass 主题，具备双边折射边框、随光标移动的高光及 16x16 背景亮度自适应对比度。
+- 新增自动浅色/深色模式与意大利语支持，文本渲染升级为 Direct2D & DirectWrite。
+- 点击历史记录即可直接执行；按 Windows 用户 SID 隔离历史存储，并支持按 Delete 非破坏性删除 (#6467)。
+
+## v2.0.15 - 2026-10-21
+- 在 Windhawk 首次发布。
+
+[lang:ru]
+## v7.0.1.0 - 01.12.2026
+### Новое
+- Добавлен третий макет Fluent в стиле обновлённого окна «Выполнить» от Microsoft (кнопки действий справа от поля ввода, история и подсказки раскрываются вверх), а также пресеты ширины Narrow и Wide для всех трёх макетов.
+- По умолчанию включены контекстное меню и набор значков Windows (Fluent); добавлены раздельные настройки внешнего и внутреннего радиуса скругления, режимы границ (Default, Windows-defined, Off) и шкала прозрачности фона 12–100% (по умолчанию 60%).
+- Можно скрывать отдельные кнопки «Обзор», «Выполнить», «Закрыть» и «Настройки» (скрытые действия переносятся в контекстное меню с горячими клавишами Ctrl + O, Enter, Esc, Ctrl + ,); добавлен встроенный индикатор прав администратора и переключение по Ctrl + Enter.
+- Лимит истории увеличен с 20 до 50 записей, добавлено редактирование существующих псевдонимов команд в настройках и региональное форматирование даты/времени Windows.
+- Добавлена вкладка «Экспериментальные» со стилем macOS 27 (кнопки traffic-light, темы macOS 27 Default и Liquid Glass с ползунком Clear-to-Tinted 0–100 и определением шрифта SF Pro).
+- Завершена локализация интерфейса и настроек на все 21 язык, а процесс окна настроек теперь запускается по запросу и завершается при закрытии.
+### Исправления
+- Открытые окна «Выполнить» теперь мгновенно применяют изменения из Modern Run Settings.
+- Исправлена потеря полных путей у ярлыков меню «Пуск» в истории; нажатие Delete на закреплённой записи удаляет и запись, и закрепление.
+- Исправлено усечение длинных команд, обработка путей в кавычках и переменных среды, повторные запуски и поведение при отмене UAC.
+- Исправлено выравнивание текста и значков, серый фон у прозрачных значков, контраст сплошных тем в режиме Auto и навигация с клавиатуры.
+
+## v6.0.2.0 - 26.11.2026
+- Исправлено смещение окна от заданной позиции при раскрытии/сворачивании подсказок, особенно в компактном режиме Mini-Pill (#7877).
+- Восстановлена работа настройки прозрачности фона (30–255) для Windows 11 Blur, Liquid Glass и сплошных тем даже без фонового изображения или GIF (#7902).
+
+## v6.0.1.0 - 23.11.2026
+- Встроенное всплывающее окно настроек заменено отдельным приложением в стиле Windows 11 (WinUI 3) в процессе windhawk.exe -tool-mod с карточками Direct2D SettingsExpander, выпадающими списками и 2D-палитрой выбора цвета.
+- Тема Windows 11 Blur выбрана по умолчанию, добавлено 13 встроенных тем, настройка цветов фона и рамки, радиуса скругления (0–28 px), позиции окна и пользовательских изображений/GIF (#7693).
+- По умолчанию включён Classic-Friendly Mode (сохраняющий привычный сценарий Win + R -> Enter) с возможностью переключения в Compact Mini-Pill Mode (360 px).
+- Добавлена поддержка окна «Запустить новую задачу» в Диспетчере задач (Taskmgr.exe), закрепление команд, псевдонимы, запуск от имени администратора по Ctrl + Shift + Enter, запуск в терминале по Shift + Enter и запоминание позиции (#7612).
+- Исправлены чёрные полосы при открытии/закрытии и перекрытие панелью задач (#7600).
+- Добавлена поддержка процентов (%) во встроенном калькуляторе, удалён встроенный переводчик для упрощения запуска, убран флаг -ExecutionPolicy Bypass для .ps1 и усилена очистка ресурсов при выгрузке.
+
+## v5.0.104 - 18.11.2026
+- Передача прав сопровождения мода от @caotu2k5 к @caotu2005.
+- Крупный редизайн: плавающая строка-капсула с отдельными карточками для истории, подсказок, калькулятора и перевода, а также режим Compact Mini-Pill (340 px).
+- Добавлен мгновенный математический калькулятор прямо в поле ввода и встроенный переводчик.
+- Поле ввода переведено на RICHEDIT50W (msftedit.dll), обновлено меню быстрых настроек, поиск в сети унифицирован через google:<запрос>, оптимизировано кэширование фона Liquid Glass.
+
+## v4.0.101 - 05.11.2026
+- Добавлена ручная настройка ширины (360–1200 px), высоты поля/окна (36–96 px / 150–600 px) и размера шрифта (9–24 pt) с предпросмотром.
+- Улучшен оптический рендеринг Liquid Glass (3D-преломление граней, хроматическая дисперсия и регулировка оттенка от -100 до 100).
+- Добавлены префиксы быстрого поиска ggsearch: и msesearch:, подсказки приложений в реальном времени и полная локализация на 21 язык.
+
+## v4.0.2 - 03.11.2026
+- Исправлен перехват окна «Выполнить» в Windows 11 Build 26300.9818+ (#6712) без загрузки shell32.pdb.
+- Добавлена кнопка быстрых настроек с меню Fluent Acrylic на Direct2D/DirectWrite и минималистичный режим.
+- Добавлена поддержка пользовательских фонов: изображения (.png, .jpg, .webp, .bmp), анимации .gif и видео .mp4/.webm (до 50 МБ).
+- История расширена до 50 записей с прокруткой, добавлено масштабирование 85–120% и исправлена совместимость линковки GUID_NULL с Clang 20.
+
+## v3.0.6 - 26.10.2026
+- Исправлен возврат к классическому окну на Windows 11 Build 26300.9807+ при отсутствии shell32.pdb (HTTP 404) (#6544).
+- Добавлены экспериментальные подсказки приложений и команд в стиле PowerToys Run с отложенной загрузкой значков.
+- Восстановлены контрастные цвета и векторные значки Direct2D для кнопок «Обзор», «Выполнить» и «Закрыть» во всех темах.
+- Добавлено 10 новых языков интерфейса (всего 21 язык).
+
+## v3.0.4 - 24.10.2026
+- Полная поддержка Windows 10 и Windows 11 (x86-64) с привязкой над панелью задач.
+- Представлена тема Liquid Glass с двойным преломлением граней, бликом за курсором и адаптивным контрастом.
+- Добавлены авто-режим светлой/тёмной темы, итальянский язык и рендеринг текста через Direct2D & DirectWrite.
+- Клик по записи истории сразу запускает команду; хранение истории разделено по SID пользователя, а удаление по Delete не затрагивает системный RunMRU (#6467).
+
+## v2.0.15 - 21.10.2026
+- Первый выпуск на Windhawk.
