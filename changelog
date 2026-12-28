@@ -1,1 +1,57 @@
-test
+## v7.0.1.0 - 01/12/2026
+### Tính năng mới
+- Bố cục Fluent mới lấy cảm hứng từ hộp thoại Run cập nhật của Microsoft (các nút hành động nằm bên phải ô nhập, lịch sử và gợi ý mở lên phía trên), kèm chế độ độ rộng Narrow và Wide cho cả 3 bố cục.
+- Bật mặc định kiểu menu ngữ cảnh và bộ biểu tượng Windows (Fluent); thêm tùy chỉnh riêng cho bo góc ngoài (Outer Corner Radius) và bo góc trong (Inner Corner Radius), chế độ viền (Default, Windows-defined, Off) và chuyển độ mờ nền sang thang 12–100% (mặc định 60%).
+- Cho phép ẩn riêng từng nút Duyệt, Chạy, Thoát và Cài đặt; các thao tác bị ẩn tự chuyển vào menu chuột phải kèm phím tắt (Ctrl + O, Enter, Esc, Ctrl + ,). Thêm chỉ báo quyền quản trị nội tuyến và phím tắt Ctrl + Enter.
+- Tăng giới hạn lịch sử từ 20 lên 50 mục, hỗ trợ chỉnh sửa bí danh lệnh ngay trong Modern Run Settings và hiển thị thời gian theo định dạng vùng miền của Windows.
+- Thêm tab Thử nghiệm với phong cách giao diện macOS 27 (nút traffic-light, chủ đề macOS 27 Default và macOS 27 Liquid Glass kèm thanh trượt Clear-to-Tinted 0–100, hỗ trợ phông SF Pro).
+- Hoàn thiện bản dịch cho toàn bộ 21 ngôn ngữ và tối ưu tiến trình Cài đặt chỉ chạy khi mở và tự thoát khi đóng.
+### Sửa lỗi
+- Áp dụng thay đổi từ Modern Run Settings trực tiếp lên hộp thoại Run đang mở ngay lập tức.
+- Sửa lỗi lối tắt Start Menu trong lịch sử không giữ đủ đường dẫn; nhấn Delete trên mục đã ghim sẽ xóa cả mục lẫn trạng thái ghim.
+- Sửa lỗi cắt cụt lệnh dài, xử lý đường dẫn có dấu ngoặc kép và biến môi trường, chặn khởi chạy lặp lại khi hủy UAC.
+- Sửa lỗi căn chỉnh chữ/biểu tượng, nền xám của biểu tượng trong suốt, độ tương phản chủ đề đặc ở chế độ Auto và điều hướng bàn phím (Lên/Xuống/Tab/Enter).
+
+## v6.0.2.0 - 26/11/2026
+- Sửa lỗi hộp thoại Run bị nhảy hoặc lệch vị trí neo (ví dụ Bottom Left) khi danh sách gợi ý mở rộng hoặc thu gọn, đặc biệt trong Compact Mini-Pill Mode (#7877).
+- Khôi phục tùy chọn Background Opacity (30–255) hoạt động ổn định trên Windows 11 Blur, Liquid Glass và các chủ đề đặc ngay cả khi không dùng ảnh nền (#7902).
+
+## v6.0.1.0 - 23/11/2026
+- Tách cửa sổ Cài đặt thành ứng dụng WinUI 3 độc lập chạy trong windhawk.exe -tool-mod với thẻ SettingsExpander Direct2D, ComboBox và bộ chọn màu Hue-Saturation 2D kèm 16 mẫu màu Fluent.
+- Đặt Windows 11 Blur làm chủ đề mặc định và bổ sung tổng cộng 13 chủ đề (Windows 11 Mica, Fluent Solid, Classic Win11, Midnight OLED, Nord Frost, Catppuccin Mocha, Dracula Velvet, Rosé Pine, Emerald Slate, Warm Paper, Liquid Glass, Custom) cùng tùy chỉnh màu nền, màu viền, bo góc (0–28 px), vị trí cửa sổ và ảnh nền tĩnh / GIF động (#7693).
+- Bật mặc định Classic-Friendly Mode giữ thói quen Win + R -> Enter, kèm tùy chọn chuyển nhanh sang Compact Mini-Pill Mode (360 px).
+- Hỗ trợ hộp thoại "Run new task" trong Task Manager (Taskmgr.exe), ghim lệnh (Pinned Commands), bí danh lệnh tùy chỉnh, chạy Admin nhanh bằng Ctrl + Shift + Enter, chạy terminal bằng Shift + Enter và ghi nhớ vị trí cửa sổ (#7612).
+- Sửa lỗi vệt đen khi mở/đóng và lỗi hộp thoại bị che khuất sau Taskbar (#7600).
+- Hỗ trợ phép tính phần trăm (%) trên máy tính tức thì, loại bỏ chế độ dịch tích hợp để tập trung vào trình khởi chạy, bỏ cờ -ExecutionPolicy Bypass khi chạy .ps1 và gia cố dọn dẹp bộ nhớ khi tắt mod.
+
+## v5.0.104 - 18/11/2026
+- Chuyển quyền sở hữu và bảo trì mod từ @caotu2k5 sang @caotu2005.
+- Đại tu giao diện sang dạng thanh lệnh viên thuốc nổi (Floating Pill Launcher) với thẻ tách rời cho Lịch sử, Gợi ý ứng dụng, Máy tính và Bản dịch, kèm Compact Mini-Pill Mode 340 px.
+- Thêm máy tính toán học tức thì ngay trên ô nhập (1+1, sqrt(144), sin(pi/2), 2^10) và chế độ dịch tích hợp hỗ trợ 22 ngôn ngữ.
+- Nâng cấp ô nhập lên RICHEDIT50W (msftedit.dll) hỗ trợ gõ tiếng Việt TSF mượt mà trên Windows 11, thiết kế lại menu cài đặt nhanh, thống nhất tìm kiếm web bằng google:<từ khóa> và tối ưu bộ đệm nền Liquid Glass.
+
+## v4.0.101 - 05/11/2026
+- Thêm tùy chỉnh thủ công độ rộng (360–1200 px), chiều cao ô nhập/hộp thoại (36–96 px / 150–600 px) và cỡ chữ (9–24 pt) có xem trước trực tiếp trong menu cài đặt nhanh.
+- Nâng cấp hiệu ứng quang học Liquid Glass (khúc xạ cạnh theo định luật Snell 3D, tán sắc màu và thanh chỉnh độ phủ màu từ -100 đến 100).
+- Thêm tiền tố tìm kiếm nhanh ggsearch: và msesearch:, gợi ý ứng dụng thời gian thực và bản địa hóa đầy đủ 21 ngôn ngữ.
+
+## v4.0.2 - 03/11/2026
+- Sửa lỗi không bắt được hộp thoại Run trên Windows 11 Build 26300.9818+ (#6712) bằng cơ chế khớp ID tài nguyên 1003 của shell32.dll trong DialogBoxParamW và dự phòng ShowWindow không cần tải shell32.pdb.
+- Thêm nút cài đặt nhanh ngay trên thanh lệnh với menu Fluent Acrylic vẽ bằng Direct2D/DirectWrite và tùy chọn Minimal Mode ẩn nút Browse/Exit.
+- Hỗ trợ ảnh nền tùy chỉnh (.png, .jpg, .webp, .bmp), ảnh động .gif và video nền .mp4/.webm (tối đa 50 MB) với điều chỉnh độ mờ.
+- Mở rộng lịch sử lên 50 mục với vùng cuộn 5 dòng, hỗ trợ con lăn chuột và thanh cuộn kéo trực tiếp; thêm tỷ lệ giao diện 85–120% và sửa lỗi linker GUID_NULL trên Clang 20.
+
+## v3.0.6 - 26/10/2026
+- Sửa lỗi hiển thị hộp thoại Run cổ điển trên Windows 11 Build 26300.9807+ khi thiếu symbol shell32.pdb (HTTP 404) bằng cơ chế hook dự phòng không cần symbol (#6544).
+- Thêm gợi ý ứng dụng và lệnh kiểu PowerToys Run khi nhập (lập chỉ mục Start Menu, Registry App Paths, công cụ hệ thống và lịch sử) kèm điều hướng bàn phím và tải biểu tượng trễ.
+- Khôi phục màu sắc tương phản cao và biểu tượng vector Direct2D cho 3 nút Browse, Run và Exit trên mọi chủ đề.
+- Bổ sung thêm 10 ngôn ngữ hiển thị (đạt mốc 21 ngôn ngữ).
+
+## v3.0.4 - 24/10/2026
+- Hỗ trợ đầy đủ cả Windows 10 và Windows 11 (x86-64), neo hộp thoại ổn định phía trên Taskbar.
+- Ra mắt chủ đề Liquid Glass với viền khúc xạ kép, ánh sáng phản chiếu theo con trỏ chuột và tự động cân bằng độ tương phản theo nền.
+- Thêm chế độ sáng/tối tự động (Auto, Dark, Light), nâng cấp kết xuất chữ lên Direct2D & DirectWrite và bổ sung tiếng Ý.
+- Cho phép nhấp trực tiếp vào mục lịch sử để chạy ngay; tách biệt lưu trữ lịch sử theo từng tài khoản Windows (SID) và hỗ trợ xóa mục bằng phím Delete mà không làm hỏng RunMRU gốc (#6467).
+
+## v2.0.15 - 21/10/2026
+- Bản phát hành đầu tiên trên Windhawk.
